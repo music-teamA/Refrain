@@ -1,3 +1,41 @@
+feature/album
+/* ==========================
+   投稿メッセージ
+========================== */
+
+.postMessage {
+    white-space: pre-wrap;
+}
+
+/* ==========================
+   以前の投稿写真
+========================== */
+
+.oldPhoto {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* ==========================
+   投稿写真一覧
+========================== */
+
+.photoGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 600px;
+    margin-top: 10px;
+}
+
+/* 投稿写真 */
+.photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+=======
 .title{
     font-size: 24px;
     text-align: center;

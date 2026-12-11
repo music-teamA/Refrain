@@ -1,13 +1,23 @@
 :root {
   /* -- 基本配色 -- */
-  --background: #171820; 
+  --background: #171820;
   --foreground: #292832;
-  --mainColor : #C985A3;
-  --subColor  : #584252;
+  --mainColor: #C985A3;
+  --subColor: #584252;
   --accentColor: #D4AD79;
-  --textColor : #F5F1F3;
+  --textColor: #F5F1F3;
 
   /* -- 文字サイズ -- */
+  :root {
+    /* 基本フォントサイズ */
+    --mainFontSize: 14px;
+    /* 強調フォントサイズ */
+    --strongFontSize: 24px;
+    /* 最大フォントサイズ */
+    --biggestFont: 32px;
+    /* 最小フォントサイズ */
+    --smallestFontSize: 10px;
+  }
 
   /* -- 文字フォント -- */
   /* --font-family:

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { createClient } from "@/supabase/client";
 import Footer from "@/components/Footer/page";
+import styles from "./page.module.css";
 
 type Album = {
     id: string;
@@ -203,6 +204,11 @@ export default function AlbumDetailPage() {
                 <>
                     {album && (
                         <>
+
+                            <h1>{album.name}</h1>
+
+                            <hr />
+
                             <h1 className={styles.title}>{album.name}</h1>
                             <section>
                                 {posts.length === 0 ? (
@@ -213,6 +219,59 @@ export default function AlbumDetailPage() {
                                 ) : (
                                     <ul>
                                         {posts.map((post) => (
+
+                                            <li key={post.id}>
+                                                {/* 投稿日時 */}
+                                                <p>
+                                                    {new Date(
+                                                        post.created_at
+                                                    ).toLocaleString("ja-JP")}
+                                                </p>
+
+                                                {/* メッセージ */}
+                                                {post.message && (
+                                                    <p className={styles.postMessage}>
+                                                        {post.message}
+                                                    </p>
+                                                )}
+
+                                                {/* 以前の投稿写真 */}
+                                                {post.imageUrl && (
+                                                    <Image
+                                                        src={post.imageUrl}
+                                                        alt="アルバムの写真"
+                                                        width={400}
+                                                        height={300}
+                                                        unoptimized
+                                                        className={styles.oldPhoto}
+                                                    />
+                                                )}
+
+                                                {/* 投稿写真一覧 */}
+                                                {post.photoUrls.length > 0 && (
+                                                    <div className={styles.photoGrid}>
+                                                        {post.photoUrls.map((url, index) => (
+                                                            <Image
+                                                                key={`${post.id}-${index}`}
+                                                                src={url}
+                                                                alt={`アルバムの写真 ${index + 1}`}
+                                                                width={200}
+                                                                height={200}
+                                                                unoptimized
+                                                                className={styles.photo}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                )}
+
+                                                {/* 投稿者 */}
+                                                <p>
+                                                    {post.user_id === userId
+                                                        ? "あなたの投稿"
+                                                        : "パートナーの投稿"}
+                                                </p>
+
+                                                <hr />
                                             <li key={post.id} className={styles.cade}>
                                                 <div>
                                                     <div className={styles.icon}></div>
@@ -283,6 +342,7 @@ export default function AlbumDetailPage() {
                 </>
             )}
             {message && <p role="status">{message}</p>}
+
             <Footer />
         </main>
     );
