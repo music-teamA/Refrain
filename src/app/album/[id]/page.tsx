@@ -1,5 +1,5 @@
 "use client";
-import styles from "./page.module.css";
+
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -120,10 +120,13 @@ export default function AlbumDetailPage() {
                     // 選択した順番でURLを作成
                     for (const item of postPhotos) {
                         const storagePath = photoMap.get(item.photo_id);
+
                         if (!storagePath) continue;
+
                         const { data: urlData } = supabase.storage
                             .from("photos")
                             .getPublicUrl(storagePath);
+
                         photoUrls.push(urlData.publicUrl);
                     }
                 }
@@ -135,6 +138,7 @@ export default function AlbumDetailPage() {
                 };
             })
         );
+
         setPosts(displayPosts);
     }, [albumId]);
 
@@ -204,12 +208,11 @@ export default function AlbumDetailPage() {
                 <>
                     {album && (
                         <>
+                            {/* アルバム名 */}
+                            <h1 className={styles.title}>
+                                {album.name}
+                            </h1>
 
-                            <h1>{album.name}</h1>
-
-                            <hr />
-
-                            <h1 className={styles.title}>{album.name}</h1>
                             <section>
                                 {posts.length === 0 ? (
                                     <p>
@@ -217,79 +220,39 @@ export default function AlbumDetailPage() {
                                         最初の思い出を投稿しよう！
                                     </p>
                                 ) : (
-                                    <ul>
+                                    <ul className={styles.postList}>
                                         {posts.map((post) => (
-
-                                            <li key={post.id}>
-                                                {/* 投稿日時 */}
-                                                <p>
-                                                    {new Date(
-                                                        post.created_at
-                                                    ).toLocaleString("ja-JP")}
-                                                </p>
-
-                                                {/* メッセージ */}
-                                                {post.message && (
-                                                    <p className={styles.postMessage}>
-                                                        {post.message}
-                                                    </p>
-                                                )}
-
-                                                {/* 以前の投稿写真 */}
-                                                {post.imageUrl && (
-                                                    <Image
-                                                        src={post.imageUrl}
-                                                        alt="アルバムの写真"
-                                                        width={400}
-                                                        height={300}
-                                                        unoptimized
-                                                        className={styles.oldPhoto}
-                                                    />
-                                                )}
-
-                                                {/* 投稿写真一覧 */}
-                                                {post.photoUrls.length > 0 && (
-                                                    <div className={styles.photoGrid}>
-                                                        {post.photoUrls.map((url, index) => (
-                                                            <Image
-                                                                key={`${post.id}-${index}`}
-                                                                src={url}
-                                                                alt={`アルバムの写真 ${index + 1}`}
-                                                                width={200}
-                                                                height={200}
-                                                                unoptimized
-                                                                className={styles.photo}
-                                                            />
-                                                        ))}
-                                                    </div>
-                                                )}
-
-                                                {/* 投稿者 */}
-                                                <p>
-                                                    {post.user_id === userId
-                                                        ? "あなたの投稿"
-                                                        : "パートナーの投稿"}
-                                                </p>
-
-                                                <hr />
-                                            <li key={post.id} className={styles.cade}>
-                                                <div>
+                                            <li
+                                                key={post.id}
+                                                className={styles.card}
+                                            >
+                                                {/* ユーザーアイコン */}
+                                                <div className={styles.iconWrap}>
                                                     <div className={styles.icon}></div>
                                                 </div>
+
                                                 <hr className={styles.divider} />
-                                                <div>
+
+                                                {/* 投稿内容 */}
+                                                <div className={styles.postContent}>
                                                     <div className={styles.nameWrap}>
                                                         <h2>{album.name}</h2>
+
                                                         <p>
                                                             {new Date(
                                                                 post.created_at
                                                             ).toLocaleDateString("ja-JP")}
                                                         </p>
                                                     </div>
+
+                                                    {/* メッセージ */}
                                                     {post.message && (
-                                                        <p>{post.message}</p>
+                                                        <p className={styles.postMessage}>
+                                                            {post.message}
+                                                        </p>
                                                     )}
 
+                                                    {/* 以前の投稿写真 */}
                                                     {post.imageUrl && (
                                                         <Image
                                                             src={post.imageUrl}
@@ -297,40 +260,33 @@ export default function AlbumDetailPage() {
                                                             width={80}
                                                             height={80}
                                                             unoptimized
-                                                            style={{
-                                                                display: "block",
-                                                                width: "100%",
-                                                                maxWidth: "80px",
-                                                                height: "auto",
-                                                                borderRadius: "8px",
-                                                            }}
+                                                            className={styles.oldPhoto}
                                                         />
                                                     )}
 
+                                                    {/* 投稿写真一覧 */}
                                                     {post.photoUrls.length > 0 && (
-                                                        <div
-                                                            style={{
-                                                            }}
-                                                            className={styles.photoWrap}
-                                                        >
+                                                        <div className={styles.photoWrap}>
                                                             {post.photoUrls.map((url, index) => (
                                                                 <Image
                                                                     key={`${post.id}-${index}`}
                                                                     src={url}
                                                                     alt={`アルバムの写真 ${index + 1}`}
-                                                                    className={styles.photo}
                                                                     width={80}
                                                                     height={80}
                                                                     unoptimized
+                                                                    className={styles.photo}
                                                                 />
                                                             ))}
                                                         </div>
                                                     )}
-                                                    {/* <p>
+
+                                                    {/* 投稿者 */}
+                                                    <p className={styles.postAuthor}>
                                                         {post.user_id === userId
                                                             ? "あなたの投稿"
                                                             : "パートナーの投稿"}
-                                                    </p> */}
+                                                    </p>
                                                 </div>
                                             </li>
                                         ))}
@@ -341,6 +297,7 @@ export default function AlbumDetailPage() {
                     )}
                 </>
             )}
+
             {message && <p role="status">{message}</p>}
 
             <Footer />

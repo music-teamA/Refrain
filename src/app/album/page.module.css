@@ -1,11 +1,115 @@
 .wrap {
     display: flex;
     flex-direction: column;
-
     min-height: 100dvh;
     background: #292832;
     color: #fff;
 }
+
+/* ==========================
+   ヘッダー
+========================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 24px 20px;
+    background: #171820;
+    box-sizing: border-box;
+}
+
+/* ==========================
+   表示切り替えボタン
+========================== */
+
+.viewSwitch {
+    display: flex;
+    align-items: center;
+    background: #292832;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.viewButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.active {
+    background: #8e8d95;
+}
+
+/* ==========================
+   検索ボタン
+========================== */
+
+.searchButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 0;
+}
+
+.searchButton:disabled {
+    opacity: 0.7;
+}
+
+/* ==========================
+   メインコンテンツ
+========================== */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 100px;
+}
+
+/* ==========================
+   アルバム一覧
+========================== */
+
+.albumSection {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.albumList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.albumLink {
+    display: block;
+    padding: 20px 16px;
+    background: #171820;
+    border: 1px solid #FFE0ED;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ==========================
+   思い出投稿ボタン
+========================== */
 
 .newAlbum {
     display: flex;
@@ -19,23 +123,4 @@
     background: var(--mainColor);
     border-radius: 50%;
     text-align: center;
-}
-
-.postArea {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.postArea>section {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.postArea form {
-    flex: 1;
-    min-height: 0;
 }
