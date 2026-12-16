@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { createClient } from "@/supabase/client";
 import Footer from "@/components/Footer/page";
@@ -26,7 +26,7 @@ type DisplayPost = AlbumPost & {
     photoUrls: string[];
 };
 
-export default function AlbumDetailPage() {
+function AlbumDetailContent() {
     const params = useParams<{ id: string }>();
     const albumId = params.id;
 
@@ -186,6 +186,7 @@ export default function AlbumDetailPage() {
             }
 
             setAlbum(data);
+
             await loadPosts();
 
             if (!cancelled) {
@@ -208,11 +209,11 @@ export default function AlbumDetailPage() {
                 <>
                     {album && (
                         <>
+
                             {/* アルバム名 */}
                             <h1 className={styles.title}>
                                 {album.name}
                             </h1>
-
                             <section>
                                 {posts.length === 0 ? (
                                     <p>
@@ -237,13 +238,15 @@ export default function AlbumDetailPage() {
                                                 <div className={styles.postContent}>
                                                     <div className={styles.nameWrap}>
                                                         <h2>{album.name}</h2>
-
                                                         <p>
                                                             {new Date(
                                                                 post.created_at
-                                                            ).toLocaleDateString("ja-JP")}
+                                                            ).toLocaleDateString(
+                                                                "ja-JP"
+                                                            )}
                                                         </p>
                                                     </div>
+
 
                                                     {/* メッセージ */}
                                                     {post.message && (
@@ -255,7 +258,9 @@ export default function AlbumDetailPage() {
                                                     {/* 以前の投稿写真 */}
                                                     {post.imageUrl && (
                                                         <Image
-                                                            src={post.imageUrl}
+                                                            src={
+                                                                post.imageUrl
+                                                            }
                                                             alt="アルバムの写真"
                                                             width={80}
                                                             height={80}
@@ -302,5 +307,13 @@ export default function AlbumDetailPage() {
 
             <Footer />
         </main>
+    );
+}
+
+export default function AlbumDetailPage() {
+    return (
+        <Suspense fallback={<p>アルバムを読み込み中...</p>}>
+            <AlbumDetailContent />
+        </Suspense>
     );
 }
